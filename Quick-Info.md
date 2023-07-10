@@ -59,13 +59,26 @@
     - Alternative to **.bin** files (*Pickled files*) 
     - Fast due to "Zero Copy"
     - Allows *"lazy-loading"* -> loading only part of the tensor in an efficient manner 
-    - preferred over the transformers library.
+    - preferred over the Transformers library.
 
 18. **.bin & "pickle" :** (File Format)
-    - Typically, PyTorch model weights are saved or **"pickled"** into a **.bin** file with python's "pickle" utility. 
-      - Pickle is used to serialize and deserialize python objects -> it converts the python object into a binary format to be stored or transferred over the network. 
-        - Since the file is in BINARY, the computer needs to compile the code in order to interpret it hence it is **DANGEROUS** as these **files may contain malicious software that cant be detected**.
+    - Typically, PyTorch model weights are saved or **"pickled"** into a **.bin** file with Python's "pickle" utility. 
+      - Pickle is used to serialize and deserialize Python objects -> it converts the Python object into a binary format to be stored or transferred over the network. 
+        - Since the file is in BINARY, the computer needs to compile the code in order to interpret it hence it is **DANGEROUS** as these **files may contain malicious software that can't be detected**.
       - Pickled files can be used for caching, data persistence and inter-process communications. 
+
+19. **Quantization:** (ML system/Algorithm)
+    - Reduces the *precision* or *bitwidth* of numerical data like weights, activations, and gradients in MLMs (Machine Learning Models).  
+    - Reduces memory footprint and computational requirements of the model **without** significantly reducing accuracy.
+    - Types of Quantization: 
+      - a. **Weight**: Quantizes the weights of a Neural Network model. Reduces 32-bit fp (floating point) integers to 8-bit integers or lower for reduced memory usage and more efficient computation.
+      - b. **Activation**: Quantizes intermediate activations of the Neural Network during inference which reduces the precision of the activation values to lower bitwidths.
+      - c. **Quantization-Aware Training**: Training a model from scratch *knowing* it will be quantized later. During Training, specialized techniques and loss functions **encourage the model to learn robust representations (of the data) that are easy to quantize**.
+      - d. **Post-Training Quantization:** Quantizing a pre-trained model without retraining.
+
+20. **RNN :** 
+
+21. **Transformer :**
 
 ## Neural Networks and Libraries:
 1) **BERT:**           
@@ -151,3 +164,45 @@
    - PEFTs have **Better Performance** in **out-of-domain** scenarios with low-data regimes. (*specifically when there is low data availability*) 
    - In in-context learning, the model is provided with a prompt and returns in-context updates of the tasks assigned. 
      - Processing a prompt each time the model makes a prediction takes time. PEFT is an *alternative to prompting* via *fine-tuning* small subsets of the model's parameters to significantly reduce the computational requirements while producing comparable results.
+
+9) **RWKV:**
+   > Receptance Weighted Key Value
+   > ML systems -> Architecture -> Non-Transformer Architecture
+   - Combines the **efficient inference** of Recurrent Neural Networks (***RNN***s) and **parallelizable training** of Transformers.
+     - *Transformers* suffer from memory & computational complexity that scales quadratically with sequence lengths.
+     - *RNN*s have linear scaling for memory and computational requirements but don't have parallelization & scalability.
+   - RWKV formulates the model as **either** a Transformer **or** an RNN which parallelizes computations during training and maintains constant computation and memory complexity during inference.
+     - RWKVs also reconcile tradeoffs between computational efficiency and model performance in sequence processing tasks.
+
+
+## Parameters for Training LoRAs:
+1. **VRAM**
+   - under default settings - training with default parameters ≈ VRAM usage in text generation (with 1000+ tokens of context)
+   - **higher VRAM** allocation allows higher ***batch sizes*** = **better quality training**
+   - for large data, a higher cutoff length is beneficial -> more data loaded onto VRAM at one time.
+
+2. **Rank**
+   - sets the amount of learning you want.
+   - setting a **low rank** (32 or lower) encourages the model to learn just the dialogue format (eg. Alpaca)
+   - to train on project documentation, i.e. the bot fully understands and answers all questions regarding the project, a **high rank** is preferred.
+   - **In General** : *Higher rank = more precise learning = more total context learned = more **VRAM** used for training*
+
+3. **Learning Rate and Epochs**
+   - how carefully you want it to learn, how "ok" or "not ok" is it for the not to lose unrelated understanding of the data.
+   - controlled via 3 settings: 
+      - *Total Epochs*
+      - *Learning Rate*
+         - controls how much change is made to the model with each token it sees. e.g: 3e-4 = 0.0003
+         - higher values let training run faster but are more likely to corrupt prior data in the model.
+         - **need to balance LR and Epochs**  
+            `high LR + Low Epochs = very fast, LOW-quality Training`  
+            `low LR + High Epochs = slow but HIGH quality Training`
+      - *Scheduler* 
+         - controls change-over-time as you train. Starts high, then goes low. 
+         - balances getting initial data in and having better quality data over time. (*convex curve in LR*) 
+4. **Loss** 
+   - Value that quantifies how perfect the model is during training. 
+   - Aim to keep this value as low as possible but not below (1.0) 
+     - "0" loss = perfect model, the result is **NOT DESIRED** as it represents a broken/failed model, model has forgotten prior memories or severe overfitting has occurred in the training 
+   - Loss value calculated via the difference between model outputting text from training vs. the actual output.
+
