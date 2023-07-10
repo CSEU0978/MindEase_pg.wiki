@@ -87,3 +87,13 @@
    - Allows **Auto Loss Scaling** which dynamically adjusts the loss scale _to prevent_ underflow or overflow situations during optimization.
    - Provides efficient training pipelines which overlap computation and communication to reduce training time. 
    - Integration with PyTorch
+
+6) **Perceptron: **
+   > Single Layer Neural Network
+   - Binary Linear Classifier
+   - Consists of:
+     - 1) Input Values or One Input Layer
+     - 2) (Coded/Calculated) Weights and Biases(shifts values positively or negatively)
+     - 3) Net Sum -> (input x weights)<sub>1</sub> + (input x weights)<sub>2</sub> + ... + (input x weights)<sub>n</sub>
+     - 4) **Activation Function** (Threshold Function which only activates if conditions are met hence, **binary**) 
+
