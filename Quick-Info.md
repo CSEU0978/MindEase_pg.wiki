@@ -18,18 +18,54 @@
 
 8. **ZeRO:** (Function)
 
-9. **Activation Memory Optimization :** (Function)
-10. **Gradient Accumulation :** (Function)
+9. **Activation Memory Optimization:** (Function)
+10. **Gradient Accumulation:** (Function)
+
 11. **W++ :**
     - A machine-readable character-prompt format (used in the character description box). Allows us to type more in the prompt without using too many tokens.
     - Alternatively use _BooStyle_ -> check r/PygmalionAi >> u/MuricanPie
-12. ** :** 
-13. ** :** 
-14. ** :** 
-15. ** :** 
-16. ** :** 
-17. ** :** 
-18. ** :** 
+
+12. **Epoch:** (Hyperparameter)
+    - Defines the number of times that the learning algorithm will work through the entire training dataset. 
+      - One epoch means that each sample in the training dataset has had an opportunity to update the internal model parameters at least once. This is achieved by passing the entire dataset forward and backwards through the NN  only *once*.
+        - **Single epochs** result in **underfitting**.
+        - **Excessive epochs** may result in **overfitting**.
+    - Epochs consist of one or more _**batches**_.
+
+13. **Batch size:** (Hyperparameter)
+    - Total Number of training examples present in a **SINGLE** batch. 
+    - Number of samples processed before the model is updated.
+
+14. **Iterations:** 
+    - Number of ***batches*** need to complete 1 ***Epoch***.
+      - eg: If a dataset has 2000 examples, A batch size of 500 will take 4 iterations to complete 1 Epoch.
+
+15. **LoRA :** (Training Method)
+    > Low Rank Adaptations of Large Language Models  
+    > Parameter Efficient Fine Tuning (***PEFT***) 
+    - Low Rank Adaptation decomposes the weight matrices of the pre-trained model into low-rank factors. This decomposition reduces the number of parameters for more efficient computation.
+      - Adds pairs of rank-decomposition weight matrices (called update matrices) to existing weights, and only trains those newly added weights.
+    - Focuses on modifying a subset of parameters which are **most relevant** to the task target rather than updating the entire model. 
+      - Smaller subset adaptation = Faster adaptation times, lower memory requirements and more optimized computing.
+16. **Prefix Tuning :** (Training Method)
+    > Parameter Efficient Fine Tuning (***PEFT***)  
+    - Prefix is a set of free parameters that are trained alongside the model.
+    - Goal is to find context that steers the model towards generating text that solves a *specific* task.
+    - Keeps Language model parameters frozen and modifies a sequence of continuous **task-specific vectors** which are attached to the beginning of the input, or prefix
+      - Is also referred to as an *"additive method"* as it prepends to input.
+
+17. **Safetensors :** (File Format)
+    - A safe, fast file format for storing and loading tensors and tensor checkpoints.
+    - Alternative to **.bin** files (*Pickled files*) 
+    - Fast due to "Zero Copy"
+    - Allows *"lazy-loading"* -> loading only part of the tensor in an efficient manner 
+    - preferred over the transformers library.
+
+18. **.bin & "pickle" :** (File Format)
+    - Typically, PyTorch model weights are saved or **"pickled"** into a **.bin** file with python's "pickle" utility. 
+      - Pickle is used to serialize and deserialize python objects -> it converts the python object into a binary format to be stored or transferred over the network. 
+        - Since the file is in BINARY, the computer needs to compile the code in order to interpret it hence it is **DANGEROUS** as these **files may contain malicious software that cant be detected**.
+      - Pickled files can be used for caching, data persistence and inter-process communications. 
 
 ## Neural Networks and Libraries:
 1) **BERT:**           
@@ -88,7 +124,7 @@
    - Provides efficient training pipelines which overlap computation and communication to reduce training time. 
    - Integration with PyTorch
 
-6) **Perceptron: **
+6) **Perceptron:**
    > Single Layer Neural Network
    - Binary Linear Classifier
    - Consists of:
@@ -97,3 +133,21 @@
      - 3) Net Sum -> (input x weights)<sub>1</sub> + (input x weights)<sub>2</sub> + ... + (input x weights)<sub>n</sub>
      - 4) **Activation Function** (Threshold Function which only activates if conditions are met hence, **binary**) 
 
+7) **Policy Network:**
+   > Type of Network used for Reinforcement Learning
+   - A network which learns to give a **definite output** (fixed output) for a given (particular) input.
+     - eg: Input a1 gives a state s1 (moving up) & Input a2 gives a state s2(going down) in the game. 
+   - Is usually implemented with a *discount* factor (penalty function) to prevent the reward value from going to infinity. (Network always tries to maximize reward).
+
+8) **PEFT:**
+   > Parameter Efficient Fine-Tuning
+   > Open Source Library supporting ***LoRA***s, ***Prefix Tuning***, ***P-Tuning*** and ***Prompt-Tuning***
+   - PEFT essentially provides performance comparable to **Full Fine-Tuning** while only having a small number of parameters.
+   - Different training methods have *subtle* differences however, they all freeze the pre-trained model weights and only update the subsets as needed.
+     - Freezing the model weights and updating subsets **prevents** the occurrence of **"catastrophic forgetting"** where the model starts forgetting the first tasks learned in favour of learning the subsequent tasks.
+   - Makes tiny checkpoints while training the model instead of large checkpoints which impact portability.
+     - **Smaller checkpoints** allow **quicker deployment** of trained weights for multiple models without having to replace the entire model.
+   - PEFTs are **less prone** to overfitting as the model is not extensively modified.
+   - PEFTs have **Better Performance** in **out-of-domain** scenarios with low-data regimes. (*specifically when there is low data availability*) 
+   - In in-context learning, the model is provided with a prompt and returns in-context updates of the tasks assigned. 
+     - Processing a prompt each time the model makes a prediction takes time. PEFT is an *alternative to prompting* via *fine-tuning* small subsets of the model's parameters to significantly reduce the computational requirements while producing comparable results.
