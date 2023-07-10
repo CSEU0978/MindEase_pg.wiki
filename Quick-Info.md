@@ -206,3 +206,16 @@
      - "0" loss = perfect model, the result is **NOT DESIRED** as it represents a broken/failed model, model has forgotten prior memories or severe overfitting has occurred in the training 
    - Loss value calculated via the difference between model outputting text from training vs. the actual output.
 
+### Raw Text File settings for training LoRAs:
+> When using Raw Text Files for the dataset, the text is automatically split into chunks based on **cutoff length** configured via:
+   - **Overlap Length**
+     - How much to overlap the chunks by
+     - Prevents the model from learning strange mid-sentence cuts and instead aids in learning continual sentences that flow from the earlier text.
+   - **Prefer NewLine Cut Length**
+     - Sets max distance in characters to shift chunks towards newlines.
+     - Prevents lines from abruptly starting to ending mid-sentence.
+     - Prevents model from learning to cut off sentences randomly.
+   - **Hard Cut String**
+     - Sets a string that indicates a **hard cut** without overlap
+     - Defaults to `(\n,\n,\n)`, meaning 3 newlines. -> *Trained chunks won't contain this string*
+     - Allows insertion of unrelated text in the same text file but still ensures that the model won't be taught to randomly change the subject.
