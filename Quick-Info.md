@@ -76,9 +76,10 @@
       - c. **Quantization-Aware Training**: Training a model from scratch *knowing* it will be quantized later. During Training, specialized techniques and loss functions **encourage the model to learn robust representations (of the data) that are easy to quantize**.
       - d. **Post-Training Quantization:** Quantizing a pre-trained model without retraining.
 
-20. **RNN :** 
-
-21. **Transformer :**
+20. **Transformer:** (ML system/Architecture)
+    - A type of artificial neural network architecture that learn context and understanding through sequential data analysis.
+    - Due to **positional embeddings** and **multihead attention**, transformers **allow for simultaneous sequence processing**, which means that model training can be **sped up through parallelization**.
+    - Transformer models apply an evolving set of mathematical techniques, called **attention **or **self-attention**, to detect subtle ways even distant data elements in a series influence and depend on each other.
 
 ## Neural Networks and Libraries:
 1) **BERT:**           
