@@ -15,16 +15,21 @@
      - Aims to learn a classifier to recognize unseen classes during training based on limited examples.
    - Alternative to **Zero-Shot** Learning where there are *no explicit examples* available
      - Useful when there is a lack of unlabeled data for specific tasks or to adapt a pre-trained model.
-8.** :**
-9.** :**
-10.** :** 
-10.** :** 
-10.** :** 
-10.** :** 
-10.** :** 
-10.** :** 
-10.** :** 
-10.** :** 
+
+8. **ZeRO:** (Function)
+
+9. **Activation Memory Optimization :** (Function)
+10. **Gradient Accumulation :** (Function)
+11. **W++ :**
+    - A machine-readable character-prompt format (used in the character description box). Allows us to type more in the prompt without using too many tokens.
+    - Alternatively use _BooStyle_ -> check r/PygmalionAi >> u/MuricanPie
+12. ** :** 
+13. ** :** 
+14. ** :** 
+15. ** :** 
+16. ** :** 
+17. ** :** 
+18. ** :** 
 
 ## Neural Networks and Libraries:
 1) **BERT:**           
@@ -76,4 +81,9 @@
 5) **DeepSpeed:**
    > Open Source Library that accelerates DeepLearning Training
    - Provides **Model Parallelism**, which distributes model parameters over multiple devices.
-   - ***ZeRO***(_Zero Redundancy Optimizer_) optimizations and reduces memory consumption.
+   - ***ZeRO*** (_Zero Redundancy Optimizer_) optimizations and *reduces memory consumption* during training by **partitioning and optimizing the model** & **optimizer states** across devices 
+   - ***Activation Memory Optimization*** reduces memory footprint by using **intermediate activation functions** enabling the training of deeper and wider models with limited GPU memory.
+   - Provides ***Gradient Accumulation*** for use cases where batch sizes are limited by memory constraints.
+   - Allows **Auto Loss Scaling** which dynamically adjusts the loss scale _to prevent_ underflow or overflow situations during optimization.
+   - Provides efficient training pipelines which overlap computation and communication to reduce training time. 
+   - Integration with PyTorch
